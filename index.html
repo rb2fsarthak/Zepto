@@ -475,6 +475,183 @@
     font-family: 'JetBrains Mono', monospace; font-size: 10px;
     letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
 
+  /* DAILY RUN RATE TABLE */
+  .drr-table-wrap {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 8px; overflow-x: auto;
+  }
+  .drr-table {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    font-size: 13px; min-width: 1500px;
+  }
+  .drr-table th, .drr-table td {
+    padding: 12px 14px; vertical-align: middle;
+    text-align: right;
+  }
+  .drr-table th.date-label {
+    background: var(--ink); color: var(--yellow);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    text-align: left; padding-left: 22px;
+    border-top-left-radius: 4px;
+    min-width: 160px;
+  }
+  .drr-table th.num {
+    background: var(--ink); color: var(--bg-card);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    font-weight: 500; white-space: nowrap;
+  }
+  .drr-table th.num:last-child { border-top-right-radius: 4px; }
+  .drr-table tr.drr-summary td {
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .drr-table tr.drr-summary-avg td   { background: #fadcd5; }
+  .drr-table tr.drr-summary-total td { background: #f5cdc3;
+    border-bottom: 1px solid rgba(184,85,45,0.25); }
+  .drr-table tr.drr-summary td.drr-summary-label {
+    text-align: left;
+    padding-left: 22px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .drr-table tr.drr-day td {
+    border-bottom: 1px solid var(--border-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--bg-card);
+  }
+  .drr-table tr.drr-day:nth-child(odd of .drr-day) td {
+    background: var(--bg);
+  }
+  .drr-table tr.drr-day:hover td {
+    background: var(--bg-row-hover);
+  }
+  .drr-table tr.drr-day:last-child td { border-bottom: none; }
+  .drr-table td.drr-day-label {
+    text-align: left; padding-left: 22px;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px;
+    color: var(--text-mid) !important;
+  }
+  .drr-table td.drr-day-label .dow { font-weight: 400; }
+  .drr-table td.drr-day-label strong { color: var(--ink); font-weight: 600; margin-left: 2px; }
+  .drr-table td.drr-day-label.is-weekend { color: var(--rust) !important; }
+  .drr-table td.drr-day-label.is-weekend strong { color: var(--rust); }
+  .drr-table .drr-highlight {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  /* WoW RUN RATE TABLE */
+  .wow-table-wrap {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 8px; overflow-x: auto;
+  }
+  .wow-table {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    font-size: 13px; min-width: 1200px;
+  }
+  .wow-table th, .wow-table td {
+    padding: 14px 14px; vertical-align: middle;
+    text-align: right;
+  }
+  .wow-table th.iso-label {
+    background: var(--ink); color: var(--yellow);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    text-align: left; padding-left: 22px;
+    border-top-left-radius: 4px;
+  }
+  .wow-table th.num {
+    background: var(--ink); color: var(--bg-card);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    font-weight: 500;
+  }
+  .wow-table th.num:last-child {
+    border-top-right-radius: 4px;
+  }
+  .wow-table tr.wow-summary td {
+    background: #fadcd5;
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(184,85,45,0.2);
+  }
+  .wow-table tr.wow-summary td.wow-summary-label {
+    text-align: left;
+    padding-left: 22px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .wow-table tr.wow-summary:first-child td:first-child { border-top-left-radius: 0; }
+  .wow-table tr.wow-summary + tr.wow-summary td {
+    background: #f5cdc3;
+  }
+  .wow-table tr.wow-week td {
+    border-bottom: 1px solid var(--border-soft);
+    background: var(--bg-card);
+  }
+  .wow-table tr.wow-week:last-child td {
+    border-bottom: none;
+  }
+  .wow-table td.wow-week-label {
+    text-align: left; padding-left: 22px; padding-top: 16px; padding-bottom: 16px;
+    background: var(--bg-card) !important;
+  }
+  .wow-table .wow-week-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: var(--ink);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .wow-table .partial-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 600;
+    background: var(--border-soft); color: var(--text-mid);
+    padding: 2px 6px; border-radius: 3px;
+    letter-spacing: 0.08em;
+  }
+  .wow-table .wow-week-range {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; color: var(--text-mid);
+    margin-top: 2px;
+  }
+  .wow-table td.wow-cell {
+    padding-top: 12px; padding-bottom: 12px;
+  }
+  .wow-table .wow-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; color: var(--ink);
+    line-height: 1.2;
+  }
+  .wow-table .wow-delta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    margin-top: 4px;
+    line-height: 1;
+  }
+  .wow-table .wow-delta-good { color: #2f8a4d; }
+  .wow-table .wow-delta-bad  { color: #c0392f; }
+  .wow-table .wow-delta-none {
+    color: var(--text-faint);
+    font-size: 14px;
+  }
+  .wow-table .partial-vs {
+    font-style: italic; color: var(--text-dim);
+    font-size: 10px;
+  }
+  .wow-table td.wow-cell-good { background: rgba(168, 212, 168, 0.20) !important; }
+  .wow-table td.wow-cell-bad  { background: rgba(228, 178, 165, 0.18) !important; }
+
   .empty-state {
     padding: 40px 20px; text-align: center; color: var(--text-mid);
     font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em;
@@ -539,10 +716,9 @@
     <button class="tab" data-tab="campaigns"><span class="icon">🏆</span>03. Campaigns</button>
     <button class="tab" data-tab="city"><span class="icon">📍</span>04. Top City</button>
     <button class="tab" data-tab="adprop"><span class="icon">✳</span>05. Ad Property</button>
-    <button class="tab" data-tab="wow"><span class="icon">📈</span>06. WoW Trends</button>
-    <button class="tab" data-tab="drr"><span class="icon">📋</span>07. DRR</button>
-    <button class="tab" data-tab="wowdrr"><span class="icon">📅</span>08. WoW DRR</button>
-    <button class="tab" data-tab="insights"><span class="icon">💡</span>09. Insights</button>
+    <button class="tab" data-tab="drr"><span class="icon">📋</span>06. DRR</button>
+    <button class="tab" data-tab="wowdrr"><span class="icon">📅</span>07. WoW Run Rate</button>
+    <button class="tab" data-tab="insights"><span class="icon">💡</span>08. Insights</button>
   </nav>
 
   <div class="filter-bar">
@@ -713,85 +889,45 @@
     </div>
   </section>
 
-  <!-- WOW -->
-  <section class="section" id="section-wow">
-    <div class="section-head">
-      <div class="section-head-left">
-        <div class="section-num"><span class="num-pill">06</span><span>SECTION</span></div>
-        <div class="section-title">Week-over-week trends</div>
-        <div class="section-sub">ISO-week buckets across the selected period</div>
-      </div>
-      <div class="section-head-right" id="wowRange"></div>
-    </div>
-    <div class="chart-row equal">
-      <div class="card"><div class="card-head"><h3>Weekly GMV</h3><span class="annot">WEEKLY</span></div>
-        <div class="chart-wrap"><canvas id="wowGmvChart"></canvas></div></div>
-      <div class="card"><div class="card-head"><h3>Weekly ROAS &amp; TACoS</h3><span class="annot teal">EFFICIENCY</span></div>
-        <div class="chart-wrap"><canvas id="wowRoasChart"></canvas></div></div>
-    </div>
-    <div class="card" style="margin-top: 14px;">
-      <div class="card-head"><h3>Weekly breakdown</h3><span class="annot">TABLE</span></div>
-      <table class="data-table" id="wowTable">
-        <thead><tr>
-          <th>Week</th><th>Starting</th><th class="num">Days</th>
-          <th class="num">GMV</th><th class="num">Units</th>
-          <th class="num">Ad Spend</th><th class="num">Ad Revenue</th>
-          <th class="num">ROAS</th><th class="num">TACoS</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- DRR -->
+  <!-- DRR (redesigned: day-by-day table matching reference) -->
   <section class="section" id="section-drr">
     <div class="section-head">
       <div class="section-head-left">
-        <div class="section-num"><span class="num-pill">07</span><span>SECTION</span></div>
+        <div class="section-num"><span class="num-pill">06</span><span>SECTION</span></div>
         <div class="section-title">Daily Run Rate</div>
-        <div class="section-sub">Per-SKU daily averages over the selected period</div>
+        <div class="section-sub" id="drrSub">Day-by-day performance with all key metrics</div>
       </div>
-      <div class="section-head-right" id="drrRange"></div>
+      <div class="section-head-right">
+        <div>Organic Sales = Total Sales − Ad Sales</div>
+      </div>
     </div>
-    <div class="kpi-grid" id="drrKpis" style="grid-template-columns: repeat(3, 1fr);"></div>
-    <div class="card" style="margin-top: 22px;">
-      <div class="card-head"><h3>DRR by SKU</h3><span class="annot">PER-SKU</span></div>
-      <table class="data-table" id="drrTable">
-        <thead><tr>
-          <th>#</th><th>SKU</th>
-          <th class="num">Total GMV</th><th class="num">Total Units</th>
-          <th class="num">DRR · GMV/day</th><th class="num">DRR · Units/day</th>
-        </tr></thead>
-        <tbody></tbody>
+
+    <div class="drr-table-wrap">
+      <table class="drr-table" id="drrTable">
+        <thead id="drrTableHead"></thead>
+        <tbody id="drrTableBody"></tbody>
       </table>
     </div>
   </section>
 
-  <!-- WoW DRR -->
+  <!-- WoW Run Rate (redesigned to match reference) -->
   <section class="section" id="section-wowdrr">
     <div class="section-head">
       <div class="section-head-left">
-        <div class="section-num"><span class="num-pill">08</span><span>SECTION</span></div>
-        <div class="section-title">WoW Daily Run Rate</div>
-        <div class="section-sub">Week-by-week DRR within the selected range</div>
+        <div class="section-num"><span class="num-pill">07</span><span>SECTION</span></div>
+        <div class="section-title">Week-on-Week Run Rate</div>
+        <div class="section-sub" id="wowdrrSub">ISO-week aggregation of all DRR metrics</div>
       </div>
-      <div class="section-head-right" id="wowdrrRange"></div>
+      <div class="section-head-right">
+        <div>Organic Sales = Total Sales − Ad Sales</div>
+        <div style="margin-top: 4px;">Δ shows WoW % change</div>
+      </div>
     </div>
-    <div class="chart-row equal">
-      <div class="card"><div class="card-head"><h3>DRR · GMV per day</h3><span class="annot">WEEKLY</span></div>
-        <div class="chart-wrap"><canvas id="wowDrrGmvChart"></canvas></div></div>
-      <div class="card"><div class="card-head"><h3>DRR · Units &amp; Spend per day</h3><span class="annot dark">WEEKLY</span></div>
-        <div class="chart-wrap"><canvas id="wowDrrUnitsChart"></canvas></div></div>
-    </div>
-    <div class="card" style="margin-top: 14px;">
-      <div class="card-head"><h3>Weekly DRR table</h3><span class="annot">TABLE</span></div>
-      <table class="data-table" id="wowDrrTable">
-        <thead><tr>
-          <th>Week</th><th>Starting</th><th class="num">Days</th>
-          <th class="num">GMV / day</th><th class="num">Units / day</th>
-          <th class="num">Ad Spend / day</th><th class="num">Ad Orders / day</th>
-        </tr></thead>
-        <tbody></tbody>
+
+    <div class="wow-table-wrap">
+      <table class="wow-table" id="wowTable">
+        <thead id="wowTableHead"></thead>
+        <tbody id="wowTableBody"></tbody>
       </table>
     </div>
   </section>
@@ -800,7 +936,7 @@
   <section class="section" id="section-insights">
     <div class="section-head">
       <div class="section-head-left">
-        <div class="section-num"><span class="num-pill">09</span><span>SECTION</span></div>
+        <div class="section-num"><span class="num-pill">08</span><span>SECTION</span></div>
         <div class="section-title">Insights &amp; data notes</div>
         <div class="section-sub">Auto-generated highlights for the selected period</div>
       </div>
@@ -939,6 +1075,8 @@ function weeklyFromDaily(daily) {
         days: 0, gmv: 0, qty: 0,
         sp_spend: 0, pca_spend: 0, sp_rev: 0, pca_rev: 0,
         sp_orders: 0, pca_orders: 0,
+        sp_imp: 0, pca_imp: 0, sp_clicks: 0, pca_clicks: 0,
+        sp_atc: 0, pca_atc: 0,
       });
     }
     const w = map.get(ws);
@@ -946,13 +1084,22 @@ function weeklyFromDaily(daily) {
     w.sp_spend += d.sp_spend; w.pca_spend += d.pca_spend;
     w.sp_rev += d.sp_rev; w.pca_rev += d.pca_rev;
     w.sp_orders += d.sp_orders; w.pca_orders += d.pca_orders;
+    w.sp_imp += d.sp_imp || 0; w.pca_imp += d.pca_imp || 0;
+    w.sp_clicks += d.sp_clicks || 0; w.pca_clicks += d.pca_clicks || 0;
+    w.sp_atc += d.sp_atc || 0; w.pca_atc += d.pca_atc || 0;
   }
   const arr = Array.from(map.values()).sort((a,b) => a.week_start.localeCompare(b.week_start));
   arr.forEach(w => {
     w.ad_spend = w.sp_spend + w.pca_spend;
     w.ad_rev = w.sp_rev + w.pca_rev;
+    w.imp = w.sp_imp + w.pca_imp;
+    w.clicks = w.sp_clicks + w.pca_clicks;
+    w.atc = w.sp_atc + w.pca_atc;
     w.roas = w.ad_spend ? w.gmv / w.ad_spend : 0;
     w.tacos = w.gmv ? w.ad_spend / w.gmv * 100 : 0;
+    w.aov = w.qty ? w.gmv / w.qty : 0;
+    w.organic = w.gmv - w.ad_rev;
+    w.atc_rate = w.imp ? w.atc / w.imp * 100 : 0;
   });
   return arr;
 }
@@ -996,7 +1143,7 @@ function render() {
   document.getElementById('filterSummary').innerHTML = days
     ? `<strong>${days} days</strong> · ${fmtDate(dateFrom)} → ${fmtDate(dateTo)}`
     : 'No data in range';
-  ['overviewRange','categoryRange','campaignsRange','cityRange','adpropRange','wowRange','drrRange','wowdrrRange','insightsRange'].forEach(id => {
+  ['overviewRange','categoryRange','campaignsRange','cityRange','adpropRange','insightsRange'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.textContent = days ? rangeLabel() : 'No data';
   });
@@ -1006,20 +1153,23 @@ function render() {
   renderCampaigns(daily);
   renderCity(daily);
   renderAdProp(daily);
-  renderWoW(daily);
   renderDRR(daily);
-  renderWoWDRR(daily);
+  renderWoWRunRate(daily);
   renderInsights(daily);
 }
 
 function renderEmpty() {
-  ['overviewKpis','drrKpis','insightsGrid','adpropGrid','cityRanked','campList'].forEach(id => {
+  ['overviewKpis','insightsGrid','adpropGrid','cityRanked','campList'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.innerHTML = '<div class="empty-state">No data in selected range</div>';
   });
-  ['catTable','cityTable','wowTable','drrTable','wowDrrTable'].forEach(id => {
+  ['catTable','cityTable'].forEach(id => {
     const tbody = document.querySelector('#' + id + ' tbody');
     if (tbody) tbody.innerHTML = '<tr><td colspan="20" class="empty-state">No data</td></tr>';
+  });
+  ['drrTableHead', 'drrTableBody', 'wowTableHead', 'wowTableBody'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = id.endsWith('Body') ? '<tr><td colspan="20" class="empty-state">No data</td></tr>' : '';
   });
   Object.keys(charts).forEach(destroyChart);
 }
@@ -1547,142 +1697,318 @@ function renderAdProp(daily) {
   });
 }
 
-// ===== WOW =====
-function renderWoW(daily) {
-  const weekly = weeklyFromDaily(daily);
-  makeChart('wowGmvChart', {
-    type: 'bar',
-    data: { labels: weekly.map(w => w.week_label + ' (' + w.days + 'd)'),
-      datasets: [
-        { label: 'GMV', data: weekly.map(w => w.gmv), backgroundColor: '#16161a', borderRadius: 3 },
-        { label: 'Ad Spend', data: weekly.map(w => w.ad_spend), backgroundColor: '#f5d04a', borderRadius: 3 },
-      ] },
-    options: { responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { position: 'top', align: 'end' },
-        tooltip: { ...tooltipStyle, callbacks: { label: (c) => c.dataset.label + ': ' + fmtINR(c.parsed.y) } } },
-      scales: { y: { ...baseScale, ticks: { ...baseScale.ticks, callback: fmtINRcompact } }, x: { ...baseScale } } }
-  });
-
-  makeChart('wowRoasChart', {
-    data: { labels: weekly.map(w => w.week_label),
-      datasets: [
-        { type: 'line', label: 'Blended ROAS', data: weekly.map(w => w.roas),
-          borderColor: '#1f8a7a', backgroundColor: 'rgba(31,138,122,0.10)',
-          borderWidth: 2.5, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#1f8a7a', yAxisID: 'y' },
-        { type: 'line', label: 'TACoS %', data: weekly.map(w => w.tacos),
-          borderColor: '#b8552d', borderWidth: 2, borderDash: [4,3], tension: 0.35,
-          pointRadius: 4, pointBackgroundColor: '#b8552d', yAxisID: 'y1' },
-      ] },
-    options: { responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { position: 'top', align: 'end' },
-        tooltip: { ...tooltipStyle, callbacks: {
-          label: (c) => c.dataset.label + ': ' + (c.dataset.label.includes('TACoS') ? c.parsed.y.toFixed(1) + '%' : c.parsed.y.toFixed(2) + 'x') } } },
-      scales: {
-        y: { ...baseScale, position: 'left', ticks: { ...baseScale.ticks, callback: (v) => v.toFixed(1) + 'x' } },
-        y1: { ...baseScale, position: 'right', grid: { display: false }, ticks: { ...baseScale.ticks, callback: (v) => v.toFixed(0) + '%' } },
-        x: { ...baseScale }
-      } }
-  });
-
-  const tbody = document.querySelector('#wowTable tbody');
-  tbody.innerHTML = '';
-  weekly.forEach(w => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td><strong>${w.week_label}</strong></td>
-      <td>${fmtDate(w.week_start)}</td><td class="num">${w.days}</td>
-      <td class="num">${fmtINR(w.gmv)}</td><td class="num">${fmtNum(w.qty)}</td>
-      <td class="num">${fmtINR(w.ad_spend)}</td><td class="num">${fmtINR(w.ad_rev)}</td>
-      <td class="num">${w.roas.toFixed(2)}x</td><td class="num">${w.tacos.toFixed(1)}%</td>`;
-    tbody.appendChild(tr);
-  });
-}
-
-// ===== DRR =====
+// ===== DAILY RUN RATE (day-by-day table) =====
 function renderDRR(daily) {
-  const days = daily.length;
-  const totalGMV = sumDaily(daily, 'gmv');
-  const totalQty = sumDaily(daily, 'qty');
-  const skuRows = filterSkuDay();
-  const skuMap = new Map();
-  for (const r of skuRows) {
-    if (!skuMap.has(r.sku)) skuMap.set(r.sku, { sku: r.sku, gmv: 0, qty: 0 });
-    const e = skuMap.get(r.sku);
-    e.gmv += r.gmv; e.qty += r.qty;
-  }
-  const skus = Array.from(skuMap.values())
-    .filter(s => s.gmv > 0)
-    .map(s => ({ ...s, drr_gmv: s.gmv / days, drr_qty: s.qty / days }))
-    .sort((a,b) => b.gmv - a.gmv);
-
-  const kpis = [
-    { label: 'Overall DRR · GMV', value: fmtINRcompact(totalGMV / days), sub: 'per day · ' + days + ' days' },
-    { label: 'Overall DRR · Units', value: Math.round(totalQty / days).toLocaleString('en-IN'), sub: 'units per day' },
-    { label: 'Active SKUs', value: skus.length.toString(), sub: 'with non-zero GMV' },
-  ];
-  const host = document.getElementById('drrKpis');
-  host.innerHTML = '';
-  kpis.forEach(kp => {
-    const div = document.createElement('div');
-    div.className = 'kpi-card';
-    div.innerHTML = `<div class="kpi-top"><div class="kpi-label">${kp.label}</div><div class="kpi-drill">DRILL ›</div></div>
-      <div class="kpi-value">${kp.value}</div><div class="kpi-sub">${kp.sub}</div>`;
-    host.appendChild(div);
+  // Compute derived metrics for each day
+  const rows = daily.map(d => {
+    const spend = d.sp_spend + d.pca_spend;
+    const adRev = d.sp_rev + d.pca_rev;
+    const imp = d.sp_imp + d.pca_imp;
+    const clicks = d.sp_clicks + d.pca_clicks;
+    const atc = d.sp_atc + d.pca_atc;
+    const adOrders = d.sp_orders + d.pca_orders;
+    const adUnits = d.gmv ? Math.round(d.qty * adRev / d.gmv) : 0;
+    return {
+      date: d.date,
+      total_sales: d.gmv,
+      total_units: d.qty,
+      aov: d.qty ? d.gmv / d.qty : 0,
+      spend: spend,
+      ad_sales: adRev,
+      organic: d.gmv - adRev,
+      imp: imp,
+      atc: atc,
+      atc_rate: imp ? atc / imp * 100 : 0,
+      cpm: imp ? spend / imp * 1000 : 0,
+      ad_units: adUnits,
+      cr: clicks ? adOrders / clicks * 100 : 0,
+      t_roas: spend ? d.gmv / spend : 0,
+      ad_roas: spend ? adRev / spend : 0,
+      organic_pct: d.gmv ? (d.gmv - adRev) / d.gmv * 100 : 0,
+    };
   });
-  const tbody = document.querySelector('#drrTable tbody');
-  tbody.innerHTML = '';
-  skus.forEach((s, i) => {
+
+  // Period totals + averages
+  const totals = { total_sales: 0, total_units: 0, spend: 0, ad_sales: 0, organic: 0,
+    imp: 0, atc: 0, ad_units: 0, days: rows.length };
+  rows.forEach(r => {
+    totals.total_sales += r.total_sales; totals.total_units += r.total_units;
+    totals.spend += r.spend; totals.ad_sales += r.ad_sales; totals.organic += r.organic;
+    totals.imp += r.imp; totals.atc += r.atc; totals.ad_units += r.ad_units;
+  });
+  // Period-level rates
+  totals.aov = totals.total_units ? totals.total_sales / totals.total_units : 0;
+  totals.atc_rate = totals.imp ? totals.atc / totals.imp * 100 : 0;
+  totals.cpm = totals.imp ? totals.spend / totals.imp * 1000 : 0;
+  // CR% = ad orders / clicks at period level
+  let totalClicks = 0, totalAdOrders = 0;
+  daily.forEach(d => { totalClicks += d.sp_clicks + d.pca_clicks;
+    totalAdOrders += d.sp_orders + d.pca_orders; });
+  totals.cr = totalClicks ? totalAdOrders / totalClicks * 100 : 0;
+  totals.t_roas = totals.spend ? totals.total_sales / totals.spend : 0;
+  totals.ad_roas = totals.spend ? totals.ad_sales / totals.spend : 0;
+  totals.organic_pct = totals.total_sales ? totals.organic / totals.total_sales * 100 : 0;
+
+  // Averages (per-day)
+  const n = rows.length || 1;
+  const avg = {
+    total_sales: totals.total_sales / n,
+    total_units: totals.total_units / n,
+    aov: totals.aov,
+    spend: totals.spend / n,
+    ad_sales: totals.ad_sales / n,
+    organic: totals.organic / n,
+    imp: totals.imp / n,
+    atc: totals.atc / n,
+    atc_rate: totals.atc_rate,
+    cpm: totals.cpm,
+    ad_units: totals.ad_units / n,
+    cr: totals.cr,
+    t_roas: totals.t_roas,
+    ad_roas: totals.ad_roas,
+    organic_pct: totals.organic_pct,
+  };
+
+  // Subtitle
+  const startStr = rows.length ? new Date(rows[0].date + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' }) : '';
+  const endStr = rows.length ? new Date(rows[rows.length-1].date + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' }) : '';
+  document.getElementById('drrSub').textContent =
+    `Day-by-day performance with all key metrics · ${rows.length} days · ${startStr} – ${endStr}`;
+
+  // Define columns
+  const columns = [
+    { key: 'total_sales',  label: 'Total Sales',   fmt: fmtNum },
+    { key: 'total_units',  label: 'Total Units',   fmt: fmtNum },
+    { key: 'aov',          label: 'AOV',           fmt: (v) => Math.round(v).toLocaleString('en-IN') },
+    { key: 'spend',        label: 'Spend',         fmt: fmtNum },
+    { key: 'ad_sales',     label: 'Ad Sales',      fmt: fmtNum },
+    { key: 'organic',      label: 'Organic Sales', fmt: fmtNum },
+    { key: 'imp',          label: 'Impressions',   fmt: fmtNum },
+    { key: 'atc',          label: 'A2C',           fmt: fmtNum },
+    { key: 'atc_rate',     label: 'A2C Rate',      fmt: (v) => v.toFixed(2) + '%' },
+    { key: 'cpm',          label: 'CPM',           fmt: (v) => v.toFixed(2) },
+    { key: 'ad_units',     label: 'Ad Units',      fmt: (v) => Math.round(v).toLocaleString('en-IN') },
+    { key: 'cr',           label: 'CR%',           fmt: (v) => v.toFixed(1) + '%' },
+    { key: 't_roas',       label: 'T-ROAS',        fmt: (v) => v.toFixed(1) },
+    { key: 'ad_roas',      label: 'Ad ROAS',       fmt: (v) => v.toFixed(1) },
+    { key: 'organic_pct',  label: 'Organic %',     fmt: (v) => v.toFixed(1) + '%' },
+  ];
+
+  // Determine top-quartile thresholds for highlighting (for T-ROAS, Ad ROAS, CR%)
+  const highlightKeys = ['t_roas', 'ad_roas', 'cr'];
+  const thresholds = {};
+  highlightKeys.forEach(k => {
+    const vals = rows.map(r => r[k]).filter(v => v > 0).sort((a,b) => b - a);
+    // Top quartile cutoff
+    thresholds[k] = vals.length > 4 ? vals[Math.floor(vals.length / 4)] : Infinity;
+  });
+
+  // Header
+  const head = document.getElementById('drrTableHead');
+  head.innerHTML = '';
+  const headRow = document.createElement('tr');
+  headRow.innerHTML = '<th class="date-label">DATE</th>' +
+    columns.map(c => `<th class="num">${c.label}</th>`).join('');
+  head.appendChild(headRow);
+
+  // Body
+  const body = document.getElementById('drrTableBody');
+  body.innerHTML = '';
+
+  if (!rows.length) {
+    body.innerHTML = '<tr><td colspan="20" class="empty-state">No data in selected range</td></tr>';
+    return;
+  }
+
+  // Period Avg row
+  const avgRow = document.createElement('tr');
+  avgRow.className = 'drr-summary drr-summary-avg';
+  avgRow.innerHTML = '<td class="drr-summary-label">Period Avg</td>' +
+    columns.map(c => `<td class="num">${c.fmt(avg[c.key])}</td>`).join('');
+  body.appendChild(avgRow);
+
+  // Period Total row
+  const totalRow = document.createElement('tr');
+  totalRow.className = 'drr-summary drr-summary-total';
+  totalRow.innerHTML = '<td class="drr-summary-label">Period Total</td>' +
+    columns.map(c => `<td class="num">${c.fmt(totals[c.key])}</td>`).join('');
+  body.appendChild(totalRow);
+
+  // Day rows
+  rows.forEach(r => {
+    const d = new Date(r.date + 'T00:00:00');
+    const dayName = d.toLocaleDateString('en-GB', { weekday: 'long' });
+    const dayMonth = d.toLocaleDateString('en-GB', { month: 'short', day: 'numeric' });
+    const dow = d.getDay(); // 0=Sun, 6=Sat
+    const isWeekend = (dow === 0 || dow === 6);
+
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td class="rank">${String(i+1).padStart(2,'0')}</td>
-      <td><strong>${s.sku}</strong></td>
-      <td class="num">${fmtINR(s.gmv)}</td><td class="num">${fmtNum(s.qty)}</td>
-      <td class="num">${fmtINR(s.drr_gmv)}</td><td class="num">${s.drr_qty.toFixed(1)}</td>`;
-    tbody.appendChild(tr);
+    tr.className = 'drr-day';
+
+    const labelTd = document.createElement('td');
+    labelTd.className = 'drr-day-label' + (isWeekend ? ' is-weekend' : '');
+    labelTd.innerHTML = `<span class="dow">${dayName}</span> <strong>${dayMonth}</strong>`;
+    tr.appendChild(labelTd);
+
+    columns.forEach(c => {
+      const td = document.createElement('td');
+      td.className = 'num';
+      const val = r[c.key];
+      let cellHTML = c.fmt(val);
+      // Highlight outlier rows green
+      if (highlightKeys.includes(c.key) && val >= thresholds[c.key] && val > 0) {
+        cellHTML = `<span class="drr-highlight">${cellHTML}</span>`;
+      }
+      td.innerHTML = cellHTML;
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
   });
 }
 
-// ===== WOW DRR =====
-function renderWoWDRR(daily) {
-  const weekly = weeklyFromDaily(daily).map(w => ({ ...w,
-    drr_gmv: w.gmv / w.days, drr_qty: w.qty / w.days,
-    drr_spend: w.ad_spend / w.days,
-    drr_orders: (w.sp_orders + w.pca_orders) / w.days }));
 
-  makeChart('wowDrrGmvChart', {
-    type: 'line',
-    data: { labels: weekly.map(w => w.week_label + ' (' + w.days + 'd)'),
-      datasets: [{ label: 'GMV per day', data: weekly.map(w => w.drr_gmv),
-        borderColor: '#16161a', backgroundColor: 'rgba(245,208,74,0.30)',
-        borderWidth: 2.5, tension: 0.35, pointRadius: 5, pointBackgroundColor: '#16161a', fill: true }] },
-    options: { responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false },
-        tooltip: { ...tooltipStyle, callbacks: { label: (c) => 'DRR: ' + fmtINR(c.parsed.y) + '/day' } } },
-      scales: { y: { ...baseScale, ticks: { ...baseScale.ticks, callback: fmtINRcompact } }, x: { ...baseScale } } }
-  });
-  makeChart('wowDrrUnitsChart', {
-    data: { labels: weekly.map(w => w.week_label),
-      datasets: [
-        { type: 'bar', label: 'Units/day', data: weekly.map(w => w.drr_qty),
-          backgroundColor: '#1f8a7a', borderRadius: 3, yAxisID: 'y' },
-        { type: 'line', label: 'Ad Spend/day', data: weekly.map(w => w.drr_spend),
-          borderColor: '#b8552d', borderWidth: 2, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#b8552d', yAxisID: 'y1' },
-      ] },
-    options: { responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { position: 'top', align: 'end' },
-        tooltip: { ...tooltipStyle, callbacks: {
-          label: (c) => c.dataset.label + ': ' + (c.dataset.label.includes('Spend') ? fmtINR(c.parsed.y) : Math.round(c.parsed.y)) } } },
-      scales: { y: { ...baseScale, position: 'left' },
-        y1: { ...baseScale, position: 'right', grid: { display: false }, ticks: { ...baseScale.ticks, callback: fmtINRcompact } },
-        x: { ...baseScale } } }
-  });
-  const tbody = document.querySelector('#wowDrrTable tbody');
-  tbody.innerHTML = '';
+function renderWoWRunRate(daily) {
+  const weekly = weeklyFromDaily(daily);
+
+  // Period totals & average
+  const totals = {
+    gmv: 0, qty: 0, spend: 0, ad_rev: 0, organic: 0, imp: 0, atc: 0, clicks: 0, days: 0,
+  };
   weekly.forEach(w => {
+    totals.gmv += w.gmv; totals.qty += w.qty;
+    totals.spend += w.ad_spend; totals.ad_rev += w.ad_rev;
+    totals.organic += w.organic;
+    totals.imp += w.imp; totals.atc += w.atc; totals.clicks += w.clicks;
+    totals.days += w.days;
+  });
+  totals.aov = totals.qty ? totals.gmv / totals.qty : 0;
+  totals.atc_rate = totals.imp ? totals.atc / totals.imp * 100 : 0;
+  totals.roas = totals.spend ? totals.gmv / totals.spend : 0;
+
+  // Weekly avg = totals / number of weeks
+  const nWeeks = weekly.length || 1;
+  const avg = {
+    gmv: totals.gmv / nWeeks,
+    qty: totals.qty / nWeeks,
+    aov: totals.aov, // AOV is computed at total level; average of AOVs doesn't add value
+    spend: totals.spend / nWeeks,
+    ad_rev: totals.ad_rev / nWeeks,
+    organic: totals.organic / nWeeks,
+    imp: totals.imp / nWeeks,
+    atc: totals.atc / nWeeks,
+    atc_rate: totals.atc_rate,
+    roas: totals.roas,
+  };
+
+  // Period label
+  const periodStart = weekly[0]?.week_start || dateFrom;
+  const periodEnd = (() => {
+    if (!weekly.length) return dateTo;
+    const lastWeek = weekly[weekly.length - 1];
+    const endD = new Date(lastWeek.week_start + 'T00:00:00');
+    endD.setDate(endD.getDate() + 6);
+    return endD.toISOString().slice(0,10);
+  })();
+  document.getElementById('wowdrrSub').textContent =
+    `ISO-week aggregation of all DRR metrics · ${nWeeks} ISO week${nWeeks === 1 ? '' : 's'} · ${fmtDateLong(dateFrom)} – ${fmtDateLong(dateTo)}`;
+
+  // Define columns
+  const columns = [
+    { key: 'gmv',        label: 'Total Sales',   fmt: fmtNum,         higherIsBetter: true },
+    { key: 'qty',        label: 'Total Units',   fmt: fmtNum,         higherIsBetter: true },
+    { key: 'aov',        label: 'AOV',           fmt: fmtNum,         higherIsBetter: true },
+    { key: 'ad_spend',   label: 'Spend',         fmt: fmtNum,         higherIsBetter: false },
+    { key: 'ad_rev',     label: 'Ad Sales',      fmt: fmtNum,         higherIsBetter: true },
+    { key: 'organic',    label: 'Organic Sales', fmt: fmtNum,         higherIsBetter: true },
+    { key: 'imp',        label: 'Impressions',   fmt: fmtNum,         higherIsBetter: true },
+    { key: 'atc',        label: 'A2C',           fmt: fmtNum,         higherIsBetter: true },
+    { key: 'atc_rate',   label: 'A2C Rate',      fmt: (v) => v.toFixed(2) + '%', higherIsBetter: true },
+    { key: 'roas',       label: 'ROAS',          fmt: (v) => v.toFixed(2) + 'x', higherIsBetter: true },
+  ];
+
+  // Build header
+  const head = document.getElementById('wowTableHead');
+  head.innerHTML = '';
+  const headRow = document.createElement('tr');
+  headRow.innerHTML = '<th class="iso-label">ISO WEEK</th>' +
+    columns.map(c => `<th class="num">${c.label}</th>`).join('');
+  head.appendChild(headRow);
+
+  // Build body
+  const body = document.getElementById('wowTableBody');
+  body.innerHTML = '';
+
+  // Summary rows: Weekly Avg + Period Total
+  const summaryAvgRow = document.createElement('tr');
+  summaryAvgRow.className = 'wow-summary';
+  summaryAvgRow.innerHTML = '<td class="wow-summary-label">Weekly Avg</td>' +
+    columns.map(c => `<td class="num">${c.fmt(avg[c.key === 'ad_spend' ? 'spend' : c.key])}</td>`).join('');
+  body.appendChild(summaryAvgRow);
+
+  const summaryTotalRow = document.createElement('tr');
+  summaryTotalRow.className = 'wow-summary';
+  summaryTotalRow.innerHTML = '<td class="wow-summary-label">Period Total</td>' +
+    columns.map(c => {
+      // For AOV, ATC Rate, ROAS — show the period-level rate, not a sum
+      if (c.key === 'aov' || c.key === 'atc_rate' || c.key === 'roas') {
+        return `<td class="num">${c.fmt(totals[c.key])}</td>`;
+      }
+      const key = c.key === 'ad_spend' ? 'spend' : c.key;
+      return `<td class="num">${c.fmt(totals[key])}</td>`;
+    }).join('');
+  body.appendChild(summaryTotalRow);
+
+  // Weekly rows with WoW deltas
+  weekly.forEach((w, idx) => {
+    const prev = idx > 0 ? weekly[idx - 1] : null;
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td><strong>${w.week_label}</strong></td>
-      <td>${fmtDate(w.week_start)}</td><td class="num">${w.days}</td>
-      <td class="num">${fmtINR(w.drr_gmv)}</td><td class="num">${w.drr_qty.toFixed(1)}</td>
-      <td class="num">${fmtINR(w.drr_spend)}</td><td class="num">${w.drr_orders.toFixed(1)}</td>`;
-    tbody.appendChild(tr);
+    tr.className = 'wow-week';
+
+    // Week label cell
+    const isPartial = w.days < 7;
+    const prevIsPartial = prev && prev.days < 7;
+    const endD = new Date(w.week_start + 'T00:00:00');
+    endD.setDate(endD.getDate() + w.days - 1);
+    const dateRange = fmtDate(w.week_start) + ' – ' + fmtDate(endD.toISOString().slice(0,10));
+
+    const labelTd = document.createElement('td');
+    labelTd.className = 'wow-week-label';
+    labelTd.innerHTML = `
+      <div class="wow-week-name">${w.week_label}${isPartial ? `<span class="partial-badge">${w.days}D</span>` : ''}</div>
+      <div class="wow-week-range">${dateRange}</div>
+    `;
+    tr.appendChild(labelTd);
+
+    columns.forEach(c => {
+      const td = document.createElement('td');
+      td.className = 'num wow-cell';
+      const key = c.key === 'ad_spend' ? 'spend' : c.key;
+      const val = c.key === 'ad_spend' ? w.ad_spend : w[c.key];
+      let deltaPct = null;
+      if (prev) {
+        const prevVal = c.key === 'ad_spend' ? prev.ad_spend : prev[c.key];
+        if (prevVal !== 0) {
+          deltaPct = (val - prevVal) / prevVal * 100;
+        }
+      }
+
+      let deltaHTML = '<div class="wow-delta wow-delta-none">—</div>';
+      let cellCls = '';
+      if (deltaPct !== null) {
+        const isUp = deltaPct >= 0;
+        const isGood = c.higherIsBetter ? isUp : !isUp;
+        const arrow = isUp ? '↑' : '↓';
+        const partialNote = isPartial || prevIsPartial ? ' <span class="partial-vs">(vs partial)</span>' : '';
+        deltaHTML = `<div class="wow-delta ${isGood ? 'wow-delta-good' : 'wow-delta-bad'}">${arrow} ${Math.abs(deltaPct).toFixed(1)}%${partialNote}</div>`;
+        cellCls = isGood ? 'wow-cell-good' : 'wow-cell-bad';
+      }
+      td.className += ' ' + cellCls;
+
+      td.innerHTML = `<div class="wow-value">${c.fmt(val)}</div>${deltaHTML}`;
+      tr.appendChild(td);
+    });
+
+    body.appendChild(tr);
   });
 }
 
